@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nura – Confidentialité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, clair, rassurant — un document légal lisible par tous
+   IDEA: la notice pliée glissée dans la boîte de l'app
+   PICTURE: le logo Nura (cercle violet, N italique) en tête, rien d'autre
+   COLOUR and TYPE: crème #F5F0EC / nuit #13101E, violet de marque #4E3A87 ; Fraunces italique + Inter
+   LAYOUT: une colonne de lecture, sommaire horizontal, tableaux empilés sur mobile */
+:root{color-scheme:light dark;--bg:light-dark(#F5F0EC,#13101E);--card:light-dark(#fff,#1C1830);--ink:light-dark(#1E1A2B,#ECE8F4);--muted:light-dark(#625C73,#A69FBB);--line:light-dark(#E4DDD6,#2E2945);--accent:light-dark(#4E3A87,#B3A5E0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px) 64px}
+header{display:flex;gap:20px;align-items:center;margin-bottom:8px}
+header svg{flex:none;width:72px;height:72px}
+h1{font:italic 500 clamp(32px,6vw,46px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:14px 0 22px}
+.langs{display:flex;gap:8px;margin-bottom:22px}
+.langs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.langs a[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.langs a:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 28px}
+.summary p{margin:0 0 8px}.summary ul{margin:0;padding-inline-start:20px}
+h2{font:italic 500 26px/1.15 Fraunces,Georgia,serif;margin:40px 0 10px;color:var(--accent)}
+p,li{max-width:68ch}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.contact{font-weight:600;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px)}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 100 100" role="img" aria-label="Nura">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E3A87"/><stop offset="1" stop-color="#8B7BB8"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="48" fill="url(#g)"/>
+    <circle cx="50" cy="50" r="34" fill="#fff" opacity=".16"/>
+    <text x="50" y="66" text-anchor="middle" fill="#fff" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="46">N</text>
+  </svg>
+  <h1 id="title">Politique de confidentialité</h1>
+</header>
+<nav class="langs" aria-label="Langue / Language">
+  <a href="#fr" id="l-fr">Français</a>
+  <a href="#en" id="l-en">English</a>
+</nav>
+
+<!-- ===================== FRANÇAIS ===================== -->
+<article id="fr" lang="fr">
+<p class="meta">Application Nura · Dernière mise à jour : 3 décembre 2026</p>
+<div class="summary">
+  <p><strong>En bref</strong></p>
+  <ul>
+    <li>Nous collectons uniquement ce qui est nécessaire au fonctionnement de Nura.</li>
+    <li>Aucune publicité, aucun outil d'analyse, aucun pistage, aucune revente de données.</li>
+    <li>Vos amis ne voient que ce que vous choisissez de partager.</li>
+    <li>Vous pouvez supprimer votre compte et vos données à tout moment depuis l'app.</li>
+  </ul>
+</div>
+
+<h2>1. Responsable du traitement</h2>
+<p>Nura est éditée par <strong>Pedro Fernandes</strong>, responsable du traitement de vos données personnelles au sens du Règlement général sur la protection des données (RGPD).</p>
+<p>Contact : <span class="contact">pedro2005.pf@gmail.com</span></p>
+
+<h2>2. Données collectées</h2>
+<table class="stack">
+  <thead><tr><th>Donnée</th><th>Utilisation</th></tr></thead>
+  <tbody>
+    <tr><td>Adresse e-mail et mot de passe (chiffré)</td><td>Création et connexion à votre compte, réinitialisation du mot de passe.</td></tr>
+    <tr><td>Pseudo, date de naissance, bio, photo de profil</td><td>Votre profil. La date de naissance sert uniquement à vérifier l'âge minimum.</td></tr>
+    <tr><td>Check-ins : humeur, stress, note libre, tags d'activité</td><td>Le cœur de l'app : historique, tendances, statistiques et export PDF.</td></tr>
+    <tr><td>Amis, permissions de partage, utilisateurs bloqués</td><td>Fonction Amis et partage de votre humeur selon vos réglages.</td></tr>
+    <tr><td>Jeton de notification push, langue préférée</td><td>Envoi des notifications « humeur basse » de vos amis, dans votre langue.</td></tr>
+    <tr><td>Statut d'abonnement et historique d'achats</td><td>Activation de Nura Premium.</td></tr>
+  </tbody>
+</table>
+<p>L'humeur et le stress peuvent être considérés comme des <strong>données de santé</strong>. Vous les saisissez volontairement à chaque check-in : c'est votre consentement explicite, que vous pouvez retirer à tout moment en supprimant vos check-ins ou votre compte.</p>
+<p>Les rappels de check-in sont des notifications locales programmées sur votre appareil, et l'export PDF est généré sur votre appareil : aucune donnée supplémentaire n'est envoyée pour ces fonctions. Nura ne collecte ni votre localisation, ni vos contacts téléphoniques, ni vos données de navigation, et n'utilise aucun identifiant publicitaire.</p>
+
+<h2>3. Bases légales</h2>
+<ul>
+  <li><strong>Exécution du contrat</strong> : fournir le compte, les check-ins, la fonction Amis et l'abonnement.</li>
+  <li><strong>Consentement explicite</strong> : données d'humeur et de stress, notifications push.</li>
+  <li><strong>Obligations légales</strong> : conservation des informations liées aux achats.</li>
+</ul>
+
+<h2>4. Partage des données</h2>
+<p><strong>Avec vos amis</strong> : uniquement les personnes que vous avez acceptées, et uniquement les éléments que vous autorisez (humeur, stress, note). Le mode invisible et le blocage restent sous votre contrôle.</p>
+<p><strong>Avec nos prestataires techniques</strong>, qui traitent les données pour notre compte :</p>
+<table class="stack">
+  <thead><tr><th>Prestataire</th><th>Rôle</th><th>Localisation</th></tr></thead>
+  <tbody>
+    <tr><td>Supabase</td><td>Hébergement de la base de données, authentification, stockage des photos de profil</td><td>Union européenne (Paris)</td></tr>
+    <tr><td>RevenueCat</td><td>Gestion des abonnements Premium (identifiant de compte et historique d'achats)</td><td>États-Unis</td></tr>
+    <tr><td>Expo (650 Industries)</td><td>Acheminement des notifications push</td><td>États-Unis</td></tr>
+    <tr><td>Apple</td><td>Paiement des abonnements (Nura n'a jamais accès à vos moyens de paiement)</td><td>Selon la politique d'Apple</td></tr>
+  </tbody>
+</table>
+<p>Les transferts hors de l'Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne ou un mécanisme équivalent. Nous ne vendons ni ne louons jamais vos données, et ne les partageons à aucune fin publicitaire.</p>
+
+<h2>5. Durée de conservation</h2>
+<p>Vos données sont conservées tant que votre compte est actif. Lorsque vous supprimez votre compte (<em>Profil → Supprimer le compte</em>), votre profil, vos check-ins, vos relations d'amitié et votre photo sont supprimés. Les informations d'achat peuvent être conservées par RevenueCat et Apple le temps imposé par leurs obligations légales.</p>
+
+<h2>6. Vos droits</h2>
+<p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données, ainsi que du droit de retirer votre consentement. Écrivez-nous à <span class="contact">pedro2005.pf@gmail.com</span> : nous répondons sous un mois. Vous pouvez aussi introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>7. Sécurité</h2>
+<p>Les échanges sont chiffrés (HTTPS), les mots de passe sont stockés sous forme chiffrée, et des règles d'accès au niveau de la base de données garantissent que chaque utilisateur ne voit que ses propres données et ce que ses amis lui partagent.</p>
+
+<h2>8. Âge minimum</h2>
+<p>Nura est réservée aux personnes de 13 ans et plus. Si vous avez moins de 15 ans, demandez l'accord d'un parent avant de l'utiliser.</p>
+
+<h2>9. Nura n'est pas un service médical</h2>
+<p>Nura aide à suivre votre bien-être mais ne remplace pas un professionnel de santé. Si vous traversez une période difficile, en France, le <strong>3114</strong> (numéro national de prévention du suicide) répond 24 h/24 ; en cas d'urgence, appelez le <strong>15</strong> ou le <strong>112</strong>.</p>
+
+<h2>10. Modifications</h2>
+<p>Nous pouvons mettre à jour cette politique. En cas de changement important, nous vous en informerons dans l'app. La date de dernière mise à jour figure en haut de cette page.</p>
+</article>
+
+<!-- ===================== ENGLISH ===================== -->
+<article id="en" lang="en" hidden>
+<p class="meta">Nura app · Last updated: December 3, 2026</p>
+<div class="summary">
+  <p><strong>In short</strong></p>
+  <ul>
+    <li>We only collect what Nura needs to work.</li>
+    <li>No ads, no analytics, no tracking, no selling of data.</li>
+    <li>Your friends only see what you choose to share.</li>
+    <li>You can delete your account and your data at any time from the app.</li>
+  </ul>
+</div>
+
+<h2>1. Data controller</h2>
+<p>Nura is published by <strong>Pedro Fernandes</strong>, the controller of your personal data under the General Data Protection Regulation (GDPR).</p>
+<p>Contact: <span class="contact">pedro2005.pf@gmail.com</span></p>
+
+<h2>2. Data we collect</h2>
+<table class="stack">
+  <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Email address and password (encrypted)</td><td>Creating and signing in to your account, password reset.</td></tr>
+    <tr><td>Username, date of birth, bio, profile photo</td><td>Your profile. Date of birth is only used to check the minimum age.</td></tr>
+    <tr><td>Check-ins: mood, stress, free note, activity tags</td><td>The core of the app: history, trends, statistics and PDF export.</td></tr>
+    <tr><td>Friends, sharing permissions, blocked users</td><td>The Friends feature and sharing your mood according to your settings.</td></tr>
+    <tr><td>Push notification token, preferred language</td><td>Sending your friends' "low mood" notifications, in your language.</td></tr>
+    <tr><td>Subscription status and purchase history</td><td>Unlocking Nura Premium.</td></tr>
+  </tbody>
+</table>
+<p>Mood and stress may be considered <strong>health data</strong>. You enter them voluntarily at each check-in: this is your explicit consent, which you can withdraw at any time by deleting your check-ins or your account.</p>
+<p>Check-in reminders are local notifications scheduled on your device, and the PDF export is generated on your device: no additional data is sent for these features. Nura does not collect your location, phone contacts or browsing data, and uses no advertising identifier.</p>
+
+<h2>3. Legal bases</h2>
+<ul>
+  <li><strong>Performance of a contract</strong>: providing your account, check-ins, the Friends feature and the subscription.</li>
+  <li><strong>Explicit consent</strong>: mood and stress data, push notifications.</li>
+  <li><strong>Legal obligations</strong>: keeping purchase-related records.</li>
+</ul>
+
+<h2>4. Sharing</h2>
+<p><strong>With your friends</strong>: only people you have accepted, and only the items you allow (mood, stress, note). Invisible mode and blocking stay under your control.</p>
+<p><strong>With our service providers</strong>, who process data on our behalf:</p>
+<table class="stack">
+  <thead><tr><th>Provider</th><th>Role</th><th>Location</th></tr></thead>
+  <tbody>
+    <tr><td>Supabase</td><td>Database hosting, authentication, profile photo storage</td><td>European Union (Paris)</td></tr>
+    <tr><td>RevenueCat</td><td>Premium subscription management (account ID and purchase history)</td><td>United States</td></tr>
+    <tr><td>Expo (650 Industries)</td><td>Delivering push notifications</td><td>United States</td></tr>
+    <tr><td>Apple</td><td>Subscription payments (Nura never accesses your payment details)</td><td>Per Apple's policy</td></tr>
+  </tbody>
+</table>
+<p>Transfers outside the European Union rely on the European Commission's Standard Contractual Clauses or an equivalent mechanism. We never sell or rent your data, and never share it for advertising.</p>
+
+<h2>5. Retention</h2>
+<p>Your data is kept while your account is active. When you delete your account (<em>Profile → Delete account</em>), your profile, check-ins, friendships and photo are deleted. Purchase records may be kept by RevenueCat and Apple for as long as their legal obligations require.</p>
+
+<h2>6. Your rights</h2>
+<p>You have the right to access, rectify, erase, restrict, object to and port your data, and to withdraw your consent. Write to us at <span class="contact">pedro2005.pf@gmail.com</span>: we reply within one month. You may also lodge a complaint with your data protection authority (in France, the CNIL: <a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>7. Security</h2>
+<p>Traffic is encrypted (HTTPS), passwords are stored encrypted, and database-level access rules ensure each user only sees their own data and what their friends share with them.</p>
+
+<h2>8. Minimum age</h2>
+<p>Nura is for people aged 13 and over. If you are under the age of digital consent in your country, ask a parent before using it.</p>
+
+<h2>9. Nura is not a medical service</h2>
+<p>Nura helps you track your well-being but does not replace a health professional. If you are going through a hard time, please reach out to a local helpline, or call your local emergency number (112 in Europe, 911 in the US).</p>
+
+<h2>10. Changes</h2>
+<p>We may update this policy. If we make significant changes, we will let you know in the app. The last-updated date is shown at the top of this page.</p>
+</article>
+
+<footer>© 2026 Pedro Fernandes · Nura</footer>
+</div>
+<script>
+{
+  const langs = ['fr', 'en'];
+  const titles = { fr: 'Politique de confidentialité', en: 'Privacy Policy' };
+  function show() {
+    let l = location.hash.slice(1);
+    if (!langs.includes(l)) l = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+    for (const x of langs) {
+      document.getElementById(x).hidden = x !== l;
+      document.getElementById('l-' + x).setAttribute('aria-current', String(x === l));
+    }
+    document.getElementById('title').textContent = titles[l];
+    document.documentElement.lang = l;
+  }
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>

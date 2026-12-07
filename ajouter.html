@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nura – Invitation</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rejoins-moi sur Nura">
+<meta property="og:description" content="Partage ton humeur avec tes proches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Page ouverte depuis un lien « Inviter un ami » de l'app : nuraapp://add-friend?u=<pseudo>.
+   Même palette et mêmes polices que la politique de confidentialité et l'assistance. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F0EC,#13101E);--card:light-dark(#fff,#1C1830);--ink:light-dark(#1E1A2B,#ECE8F4);--muted:light-dark(#625C73,#A69FBB);--line:light-dark(#E4DDD6,#2E2945);--accent:light-dark(#4E3A87,#B3A5E0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{width:min(440px,100% - 36px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center}
+svg{width:88px;height:88px;display:block;margin:0 auto 20px}
+h1{font:italic 500 clamp(28px,7vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 24px;color:var(--muted)}
+.who{color:var(--accent);overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;font-weight:600;text-decoration:none;margin-top:12px}
+.primary{background:linear-gradient(135deg,#5A4A8A,#8B7BBE);color:#fff}
+.secondary{border:1.5px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+small{display:block;margin-top:22px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 100 100" role="img" aria-label="Nura">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E3A87"/><stop offset="1" stop-color="#8B7BB8"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="48" fill="url(#g)"/>
+    <circle cx="50" cy="50" r="34" fill="#fff" opacity=".16"/>
+    <text x="50" y="66" text-anchor="middle" fill="#fff" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="46">N</text>
+  </svg>
+  <h1 id="title">Rejoignez-moi sur Nura</h1>
+  <p id="lead">Partagez votre humeur avec vos proches et prenez soin les uns des autres.</p>
+  <a class="btn primary" id="open" href="nuraapp://add-friend">Ouvrir dans Nura</a>
+  <a class="btn secondary" id="store" href="#" hidden>Télécharger Nura sur l'App Store</a>
+  <small id="soon">Nura arrive bientôt sur l'App Store.</small>
+</main>
+<script>
+// Apple ID of the app in App Store Connect (Informations sur l'app → Identifiant Apple).
+const APP_STORE_ID = '';
+
+const T = {
+  fr: { title: '{u} vous invite sur Nura', titleAnon: 'Rejoignez-moi sur Nura',
+        lead: 'Partagez votre humeur avec vos proches et prenez soin les uns des autres.',
+        open: 'Ajouter {u} dans Nura', openAnon: 'Ouvrir dans Nura',
+        store: 'Télécharger Nura sur l’App Store', soon: 'Nura arrive bientôt sur l’App Store.',
+        hint: 'Vous n’avez pas encore l’app ? Installez-la, puis rouvrez ce lien.' },
+  en: { title: '{u} invited you to Nura', titleAnon: 'Join me on Nura',
+        lead: 'Share how you feel with the people close to you and look out for each other.',
+        open: 'Add {u} in Nura', openAnon: 'Open in Nura',
+        store: 'Download Nura on the App Store', soon: 'Nura is coming soon to the App Store.',
+        hint: 'Don’t have the app yet? Install it, then open this link again.' },
+};
+const lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const t = T[lang];
+document.documentElement.lang = lang;
+
+// Usernames are shown as text only, never as HTML.
+const raw = new URLSearchParams(location.search).get('u') || '';
+const u = raw.trim().slice(0, 40);
+const fill = s => s.replace('{u}', u);
+
+document.getElementById('title').textContent = u ? fill(t.title) : t.titleAnon;
+document.getElementById('lead').textContent = t.lead;
+const open = document.getElementById('open');
+open.textContent = u ? fill(t.open) : t.openAnon;
+open.href = 'nuraapp://add-friend' + (u ? '?u=' + encodeURIComponent(u) : '');
+
+const store = document.getElementById('store');
+const soon = document.getElementById('soon');
+if (APP_STORE_ID) {
+  store.href = 'https://apps.apple.com/app/id' + APP_STORE_ID;
+  store.textContent = t.store;
+  store.hidden = false;
+  soon.textContent = t.hint;
+} else {
+  soon.textContent = t.soon;
+}
+</script>
+</body>
+</html>
